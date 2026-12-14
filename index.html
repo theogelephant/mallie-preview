@@ -127,7 +127,9 @@ footer{background:#0d2d20;color:#cfddd3;padding:36px 0 96px;font-size:14px}foote
 <script>
 const btn=document.getElementById('langBtn');let es=false;
 btn.onclick=()=>{es=!es;document.documentElement.lang=es?'es':'en';btn.textContent=es?'EN':'ES';
-document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=es?el.dataset.es:el.dataset.en;});};
+document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=es?el.dataset.es:el.dataset.en;});
+const au=document.getElementById('sampleAudio'), pb=document.getElementById('playBtn');
+if(au){ au.pause(); au.src=es?'sample-call-es.mp3':'sample-call.mp3'; au.load(); if(pb)pb.textContent='▶'; }};
 
 const sl=document.getElementById('stepsSlider'), dotsBox=document.getElementById('stepsDots');
 if(sl&&dotsBox){ sl.classList.add('on'); const slides=sl.querySelectorAll('.card'); let cur=0, timer=null;
