@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mallie — A daily check-in for your parents</title><meta name="description" content="Mallie calls your parents every day and tells you if something changes. First week free, no credit card needed.">
+<meta name="theme-color" content="#123c2b"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23123c2b'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f6efe3' font-family='Georgia'%3Em%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#f6efe3;color:#173529;line-height:1.55}
+:root{--green:#123c2b;--green2:#1c5a40;--cream:#f6efe3;--paper:#fffdf7;--gold:#c9a45c;--soft:#5d7267;--line:#e3d8c4}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+.banner{background:var(--gold);color:#2c2110;text-align:center;font-size:13px;font-weight:700;padding:8px 14px}
+header{position:sticky;top:0;z-index:20;background:rgba(246,239,227,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}.logo{font-family:Georgia,serif;font-size:34px;font-weight:700;letter-spacing:-1px;color:var(--green)}
+nav{display:none;gap:26px;font-weight:600;font-size:15px}nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:15px 24px;border-radius:999px;border:0;cursor:pointer;font-size:16px;box-shadow:0 12px 28px rgba(18,60,43,.22)}
+.btn.gold{background:var(--gold);color:#241a08}.btn:hover{transform:translateY(-1px)}
+.lang{border:1px solid var(--green);background:transparent;border-radius:999px;padding:8px 13px;font-weight:800;color:var(--green);cursor:pointer}
+.hero{position:relative;overflow:hidden;padding:52px 0 58px;background:radial-gradient(circle at 88% 8%,rgba(201,164,92,.35),transparent 34%),linear-gradient(160deg,#f9f3e7,#efe4cf)}
+.eyebrow{color:var(--green2);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin-bottom:16px}
+h1,h2{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.02em;color:var(--green)}h1{font-size:clamp(42px,8vw,76px)}h2{font-size:clamp(32px,5vw,50px);margin-bottom:14px}
+.lead{font-size:clamp(18px,2.4vw,22px);color:#40594c;margin:20px 0 26px;max-width:620px}.trust{font-size:14px;color:var(--soft);margin-top:12px;font-weight:700}
+.hero-grid{display:grid;gap:38px;align-items:center}
+.phone{width:min(360px,100%);margin:auto;background:#111;border-radius:42px;padding:12px;box-shadow:0 34px 70px rgba(18,60,43,.30);transform:rotate(1.5deg)}
+.screen{background:#ece5d8;border-radius:32px;overflow:hidden;min-height:560px}.wa-head{background:#075e54;color:white;padding:18px}.wa-head b{font-size:18px}.wa-head span{display:block;font-size:13px;opacity:.85}
+.chat{padding:18px 14px;display:grid;gap:12px}.msg{background:white;border-radius:16px 16px 16px 4px;padding:14px 15px;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:15px}.msg b{color:var(--green)}.msg small{display:block;color:#7a8a80;margin-top:8px;text-align:right}
+.msg.alert{border-left:5px solid var(--gold)}
+section{padding:64px 0}.dark{background:var(--green);color:#f6efe3}.dark h2{color:#fff}.dark .sub{color:#d8e4dc}
+.sub{color:var(--soft);font-size:18px;max-width:720px}
+.cards{display:grid;gap:12px;margin-top:28px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 34px rgba(18,60,43,.08)}.card:has(.num){display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:start}.card:has(.num) h3,.card:has(.num) p{grid-column:2}.card:has(.num) .num{grid-row:1/span 2}
+.card .num{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:900}
+.card h3{font-size:21px;margin-bottom:8px;color:var(--green)}.card p{color:var(--soft)}
+.split{display:grid;gap:30px;align-items:center}
+.demo{background:var(--paper);border-radius:28px;padding:28px;box-shadow:0 22px 50px rgba(0,0,0,.18);color:#173529}
+.demo input{width:100%;padding:15px 16px;border:1px solid #cfc4ae;border-radius:14px;font-size:16px;margin:14px 0}
+.sample{display:flex;gap:16px;align-items:center;margin-top:22px;background:#f1e8d5;border-radius:18px;padding:16px;color:#1d2b23}.sample span{color:#5c6a60}.play{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}
+.price{display:grid;gap:22px;align-items:stretch}.price-card{background:var(--green);color:white;border-radius:30px;padding:34px}.price-card .amt{font-family:Georgia,serif;font-size:58px}.price-card ul{margin:18px 0 24px 20px;display:grid;gap:8px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:12px}.faq summary{font-weight:800;cursor:pointer;color:var(--green)}.faq p{color:var(--soft);margin-top:10px}
+.final{text-align:center;background:radial-gradient(circle at 50% 0,rgba(201,164,92,.4),transparent 45%),var(--green);color:white}.final h2{color:white}
+footer{background:#0d2d20;color:#cfddd3;padding:36px 0 96px;font-size:14px}footer a{color:#fff}
+.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--green);border-radius:999px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.sticky a{flex:1;text-align:center;color:white;text-decoration:none;font-weight:900;padding:12px}.sticky a:last-child{background:var(--gold);color:#241a08;border-radius:999px}
+.slider{display:grid;gap:12px;margin-top:28px}.slider.on{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}.slider.on::-webkit-scrollbar{display:none}.slider.on .card{flex:0 0 100%;scroll-snap-align:start}.slider-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}.slider-dots button{width:9px;height:9px;border-radius:99px;border:0;background:#cbbd9d;cursor:pointer;padding:0;transition:all .35s}.slider-dots button.act{width:26px;background:var(--gold)}
+.reveal{opacity:1}@media(min-width:860px){nav{display:flex}.hero{padding:84px 0}.hero-grid{grid-template-columns:1.08fr .92fr}.cards{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr 1fr}.price{grid-template-columns:1.05fr .95fr}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.sticky{display:none}footer{padding-bottom:36px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style></head><body>
+<div class="banner" data-en="Sample design by Seba Sites · Halfway preview for direction" data-es="Diseño de ejemplo por Seba Sites · Vista previa a mitad de camino">Sample design by Seba Sites · Halfway preview for direction</div>
+<header><div class="wrap head"><div class="logo">mallie</div><nav><a href="#how" data-en="How it works" data-es="Cómo funciona">How it works</a><a href="#trust" data-en="Privacy" data-es="Privacidad">Privacy</a><a href="#pricing" data-en="Pricing" data-es="Precios">Pricing</a><a href="#faq" data-en="Questions" data-es="Preguntas">Questions</a></nav><div><button class="lang" id="langBtn" aria-label="Cambiar idioma">ES</button> <a class="btn" style="padding:11px 18px" href="#start" data-en="Start free" data-es="Empezar gratis">Start free</a></div></div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid"><div>
+<p class="eyebrow" data-en="A daily check-in for your parents. Peace of mind for you." data-es="Una llamada diaria para tus padres. Tranquilidad para ti.">A daily check-in for your parents. Peace of mind for you.</p>
+<h1 data-en="Know your parents are okay, even when you can't be there." data-es="Sabe que tus padres están bien, incluso cuando no puedes estar ahí.">Know your parents are okay, even when you can't be there.</h1>
+<p class="lead" data-en="Mallie calls your mom or dad every day on the phone they already have. No app, no smartphone, nothing new to learn. After each call, you get a short update." data-es="Mallie llama a tu mamá o a tu papá todos los días al teléfono que ya tienen. Sin app, sin smartphone, nada nuevo que aprender. Después de cada llamada, recibes un resumen corto.">Mallie calls your mom or dad every day on the phone they already have. No app, no smartphone, nothing new to learn. After each call, you get a short update.</p>
+<a class="btn gold" href="#start" data-en="Start your free week" data-es="Empieza tu semana gratis">Start your free week</a>
+<p class="trust" data-en="First week free. No credit card needed. English and Spanish." data-es="Primera semana gratis. Sin tarjeta de crédito. Inglés y español.">First week free. No credit card needed. English and Spanish.</p>
+</div>
+<div class="phone" aria-label="Sample WhatsApp update"><div class="screen"><div class="wa-head"><b>Mallie</b><span data-en="Today's update · Dad" data-es="Resumen de hoy · Papá">Today's update · Dad</span></div><div class="chat">
+<div class="msg"><b data-en="Good morning. Dad slept well." data-es="Buenos días. Papá durmió bien.">Good morning. Dad slept well.</b><br><span data-en="He took his morning medication, ate breakfast, and is planning a walk after lunch." data-es="Tomó su medicina de la mañana, desayunó y planea caminar después del almuerzo.">He took his morning medication, ate breakfast, and is planning a walk after lunch.</span><small>9:42 AM</small></div>
+<div class="msg"><span data-en="Coming up: his doctor's appointment is Thursday at 10. He asked me to remind him Wednesday night." data-es="Próximo: su cita médica es el jueves a las 10. Me pidió que se lo recuerde el miércoles en la noche.">Coming up: his doctor's appointment is Thursday at 10. He asked me to remind him Wednesday night.</span><small>9:42 AM</small></div>
+<div class="msg alert"><b data-en="One small change" data-es="Un cambio pequeño">One small change</b><br><span data-en="He mentioned his knee again today. That is the third day in a row, so I wanted you to know." data-es="Hoy volvió a mencionar su rodilla. Es el tercer día seguido, por eso quería avisarte.">He mentioned his knee again today. That is the third day in a row, so I wanted you to know.</span><small>9:43 AM</small></div>
+</div></div></div></div></section>
+
+<section class="dark" id="start"><div class="wrap split"><div>
+<h2 data-en="Try Mallie now. She calls you in 30 seconds." data-es="Prueba Mallie ahora. Te llama en 30 segundos.">Try Mallie now. She calls you in 30 seconds.</h2>
+<p class="sub" data-en="You play your mom or dad, then see the update when you hang up. That is the whole product, in one call." data-es="Tú haces el papel de tu mamá o tu papá, y al colgar ves el resumen. Ese es todo el producto, en una llamada.">You play your mom or dad, then see the update when you hang up. That is the whole product, in one call.</p>
+<div class="sample"><div class="play">▶</div><div><b data-en="Hear a sample call with Carol, 78" data-es="Escucha una llamada de ejemplo con Carol, 78">Hear a sample call with Carol, 78</b><br><span data-en="And see what her daughter Sarah gets on her phone." data-es="Y mira lo que recibe su hija Sarah en su teléfono.">And see what her daughter Sarah gets on her phone.</span></div></div>
+</div>
+<form class="demo" onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='es'?'Vista previa: la llamada real se conecta después':'Preview only: the real call connects later'">
+<label for="phone"><b data-en="Your phone number" data-es="Tu número de teléfono">Your phone number</b></label>
+<input id="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555">
+<button class="btn" style="width:100%" data-en="Call me now" data-es="Llámame ahora">Call me now</button>
+<p class="trust" data-en="Demo block for the preview. No number is sent anywhere from this page." data-es="Bloque de demostración. Ningún número se envía desde esta página.">Demo block for the preview. No number is sent anywhere from this page.</p>
+</form></div></section>
+
+<section id="how"><div class="wrap">
+<h2 data-en="Simple for them. Clear for you." data-es="Simple para ellos. Claro para ti.">Simple for them. Clear for you.</h2>
+<p class="sub" data-en="Mallie learns what is normal for your parent over weeks of conversation, so a real change stands out early." data-es="Mallie aprende lo que es normal para tu padre o tu madre con semanas de conversación, para que un cambio real se note temprano.">Mallie learns what is normal for your parent over weeks of conversation, so a real change stands out early.</p>
+<div class="slider" id="stepsSlider">
+<article class="card"><div class="num">1</div><h3 data-en="Tell Mallie about your parent" data-es="Cuéntale a Mallie sobre tu padre o tu madre">Tell Mallie about your parent</h3><p data-en="Their routines, medications, and what you want her to ask about." data-es="Sus rutinas, medicamentos y lo que quieres que pregunte.">Their routines, medications, and what you want her to ask about.</p></article>
+<article class="card"><div class="num">2</div><h3 data-en="Mallie calls every day" data-es="Mallie llama todos los días">Mallie calls every day</h3><p data-en="At the time you pick together, in English or Spanish, on their regular phone." data-es="A la hora que elijan juntos, en inglés o español, en su teléfono de siempre.">At the time you pick together, in English or Spanish, on their regular phone.</p></article>
+<article class="card"><div class="num">3</div><h3 data-en="You stay informed" data-es="Tú te mantienes informado">You stay informed</h3><p data-en="An update after every call, and a heads-up when something deserves attention." data-es="Un resumen después de cada llamada y un aviso cuando algo merece atención.">An update after every call, and a heads-up when something deserves attention.</p></article>
+</div><div class="slider-dots" id="stepsDots"></div></div></section>
+
+<section id="trust" style="background:#efe4cf"><div class="wrap split"><div>
+<h2 data-en="Built on trust, said plainly." data-es="Hecho con confianza, dicho con claridad.">Built on trust, said plainly.</h2>
+<p class="sub" data-en="Your parent is always told Mallie is an AI caller, and nothing starts without their agreement. They can pause or skip calls anytime." data-es="A tu padre o tu madre siempre se le dice que Mallie es una llamada automatizada, y nada empieza sin su acuerdo. Puede pausar o saltar llamadas cuando quiera.">Your parent is always told Mallie is an AI caller, and nothing starts without their agreement. They can pause or skip calls anytime.</p></div>
+<div class="cards" style="margin:0;grid-template-columns:1fr">
+<article class="card"><h3 data-en="You choose who gets updates" data-es="Tú eliges quién recibe los resúmenes">You choose who gets updates</h3><p data-en="Conversations are never sold to advertisers. Calls are recorded and transcribed so Mallie can remember, and families can ask for deletion anytime." data-es="Las conversaciones nunca se venden a anunciantes. Las llamadas se graban y transcriben para que Mallie recuerde, y la familia puede pedir que se borren cuando quiera.">Conversations are never sold to advertisers. Calls are recorded and transcribed so Mallie can remember, and families can ask for deletion anytime.</p></article>
+<article class="card"><h3 data-en="Not medical. Not emergency." data-es="No es médico. No es de emergencias.">Not medical. Not emergency.</h3><p data-en="Mallie gives gentle medication reminders, never medical advice. In an emergency, call 911." data-es="Mallie da recordatorios suaves de medicamentos, nunca consejos médicos. En una emergencia, llama al 911.">Mallie gives gentle medication reminders, never medical advice. In an emergency, call 911.</p></article>
+</div></div></section>
+
+<section id="pricing"><div class="wrap price">
+<div class="price-card"><p class="eyebrow" style="color:var(--gold)" data-en="One simple plan" data-es="Un plan simple">One simple plan</p>
+<div class="amt">$49<span style="font-size:20px" data-en="/month, one parent" data-es="/mes, un padre o madre">/month, one parent</span></div>
+<p style="font-size:20px;margin-top:8px"><b>$79</b><span data-en="/month for both parents" data-es="/mes por ambos padres">/month for both parents</span></p>
+<ul><li data-en="Daily call, shaped around your parent" data-es="Llamada diaria, adaptada a tu padre o tu madre">Daily call, shaped around your parent</li><li data-en="Memory between calls" data-es="Memoria entre llamadas">Memory between calls</li><li data-en="Update after every call" data-es="Resumen después de cada llamada">Update after every call</li><li data-en="Change alerts to the family you choose" data-es="Avisos de cambios a la familia que elijas">Change alerts to the family you choose</li></ul>
+<a class="btn gold" href="#start" data-en="Start your free week" data-es="Empieza tu semana gratis">Start your free week</a></div>
+<div class="card" style="padding:34px"><p class="eyebrow" data-en="Founding families" data-es="Familias fundadoras">Founding families</p>
+<h2 style="font-size:36px" data-en="The first 20 US families shape Mallie." data-es="Las primeras 20 familias en EE. UU. ayudan a formar Mallie.">The first 20 US families shape Mallie.</h2>
+<p class="sub" data-en="Lifetime special pricing, plus a 20-minute call with the founders to shape the product around your family." data-es="Precio especial de por vida, más una llamada de 20 minutos con los fundadores para adaptar el producto a tu familia.">Lifetime special pricing, plus a 20-minute call with the founders to shape the product around your family.</p>
+<p style="margin-top:24px"><a class="btn" href="#start" data-en="Become a founding family" data-es="Ser familia fundadora">Become a founding family</a></p></div>
+</div></section>
+
+<section class="faq" id="faq" style="padding-top:10px"><div class="wrap">
+<h2 data-en="Questions families ask" data-es="Preguntas de las familias">Questions families ask</h2>
+<div class="faq-grid">
+<details><summary data-en="Does my parent need a smartphone?" data-es="¿Mi padre o mi madre necesita un smartphone?">Does my parent need a smartphone?</summary><p data-en="No. Mallie calls the phone they already have. No app, no password, nothing new to learn." data-es="No. Mallie llama al teléfono que ya tienen. Sin app, sin contraseña, nada nuevo que aprender.">No. Mallie calls the phone they already have. No app, no password, nothing new to learn.</p></details>
+<details><summary data-en="Will my parent know it is not a person?" data-es="¿Sabrá que no es una persona?">Will my parent know it is not a person?</summary><p data-en="Yes. Mallie always introduces herself honestly, and calls only start with your parent's agreement." data-es="Sí. Mallie siempre se presenta con honestidad, y las llamadas solo empiezan con el acuerdo de tu padre o tu madre.">Yes. Mallie always introduces herself honestly, and calls only start with your parent's agreement.</p></details>
+<details><summary data-en="What if they do not answer?" data-es="¿Y si no contesta?">What if they do not answer?</summary><p data-en="Mallie retries later that day, then messages you so you know." data-es="Mallie vuelve a intentarlo más tarde ese día y luego te avisa.">Mallie retries later that day, then messages you so you know.</p></details>
+<details><summary data-en="What happens after the free week?" data-es="¿Qué pasa después de la semana gratis?">What happens after the free week?</summary><p data-en="You get a summary first. Then it is $49 or $79 a month, or the calls simply stop. No charge either way." data-es="Primero recibes un resumen. Después son $49 o $79 al mes, o las llamadas simplemente se detienen. Sin cargo en ningún caso.">You get a summary first. Then it is $49 or $79 a month, or the calls simply stop. No charge either way.</p></details>
+</div></div></section>
+
+<section class="final"><div class="wrap">
+<h2 data-en="You can't always be there. Mallie can still check in." data-es="No siempre puedes estar ahí. Mallie sí puede llamar.">You can't always be there. Mallie can still check in.</h2>
+<p style="margin:16px auto 26px;max-width:560px" data-en="Start with a free week. No credit card needed." data-es="Empieza con una semana gratis. Sin tarjeta de crédito.">Start with a free week. No credit card needed.</p>
+<a class="btn gold" href="#start" data-en="Start your free week" data-es="Empieza tu semana gratis">Start your free week</a>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="logo" style="color:#fff">mallie</div>
+<p style="margin:12px 0">Mallie, Inc. · Austin, Texas · <a href="mailto:hi@heymallie.com">hi@heymallie.com</a></p>
+<p data-en="Mallie is not a medical service and not an emergency service. In an emergency, call 911." data-es="Mallie no es un servicio médico ni de emergencias. En una emergencia, llama al 911.">Mallie is not a medical service and not an emergency service. In an emergency, call 911.</p>
+<p style="margin-top:16px"><a href="https://sebasites.com" data-en="Website by Seba Sites" data-es="Página web por Seba Sites">Website by Seba Sites</a></p></div></footer>
+<div class="sticky"><a href="#how" data-en="How it works" data-es="Cómo funciona">How it works</a><a href="#start" data-en="Start free week" data-es="Semana gratis">Start free week</a></div>
+<script>
+const btn=document.getElementById('langBtn');let es=false;
+btn.onclick=()=>{es=!es;document.documentElement.lang=es?'es':'en';btn.textContent=es?'EN':'ES';
+document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=es?el.dataset.es:el.dataset.en;});};
+
+const sl=document.getElementById('stepsSlider'), dotsBox=document.getElementById('stepsDots');
+if(sl&&dotsBox){ sl.classList.add('on'); const slides=sl.querySelectorAll('.card'); let cur=0, timer=null;
+slides.forEach((_,i)=>{ const b=document.createElement('button'); b.setAttribute('aria-label','Step '+(i+1)); if(i===0)b.classList.add('act'); b.onclick=()=>{go(i); restart();}; dotsBox.appendChild(b); });
+const dots=dotsBox.querySelectorAll('button');
+function go(i){ cur=(i+slides.length)%slides.length; sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'}); dots.forEach((d,j)=>d.classList.toggle('act',j===cur)); }
+function restart(){ if(timer)clearInterval(timer); if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ timer=setInterval(()=>go(cur+1),3600); } }
+let ticking=false;
+sl.addEventListener('scroll',()=>{ if(ticking)return; ticking=true; requestAnimationFrame(()=>{ const i=Math.round(sl.scrollLeft/sl.clientWidth); if(i!==cur){cur=i; dots.forEach((d,j)=>d.classList.toggle('act',j===cur));} ticking=false; }); },{passive:true});
+restart(); }
+</script></body></html>
