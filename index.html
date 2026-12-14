@@ -34,7 +34,12 @@ section{padding:64px 0}.dark{background:var(--green);color:#f6efe3}.dark h2{colo
 .faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:12px}.faq summary{font-weight:800;cursor:pointer;color:var(--green)}.faq p{color:var(--soft);margin-top:10px}
 .final{text-align:center;background:radial-gradient(circle at 50% 0,rgba(201,164,92,.4),transparent 45%),var(--green);color:white}.final h2{color:white}
 footer{background:#0d2d20;color:#cfddd3;padding:36px 0 96px;font-size:14px}footer a{color:#fff}
-.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--green);border-radius:999px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--green);border-radius:999px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:barIn .6s cubic-bezier(.2,.7,.2,1) both;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+@keyframes barIn{from{transform:translateY(90px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sticky.moving{transform:translateY(-4px) scale(1.015);box-shadow:0 24px 48px rgba(0,0,0,.34)}
+.sticky a:last-child{position:relative;overflow:hidden}
+.sticky a:last-child::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
 .sticky a{flex:1;text-align:center;color:white;text-decoration:none;font-weight:900;padding:12px}.sticky a:last-child{background:var(--gold);color:#241a08;border-radius:999px}
 .slider{display:grid;gap:12px;margin-top:28px}.slider.on{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}.slider.on::-webkit-scrollbar{display:none}.slider.on .card{flex:0 0 100%;scroll-snap-align:start}.slider-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}.slider-dots button{width:9px;height:9px;border-radius:99px;border:0;background:#cbbd9d;cursor:pointer;padding:0;transition:all .35s}.slider-dots button.act{width:26px;background:var(--gold)}
 .reveal{opacity:1}@media(min-width:860px){nav{display:flex}.hero{padding:84px 0}.hero-grid{grid-template-columns:1.08fr .92fr}.cards{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr 1fr}.price{grid-template-columns:1.05fr .95fr}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.sticky{display:none}footer{padding-bottom:36px}}
@@ -61,7 +66,7 @@ footer{background:#0d2d20;color:#cfddd3;padding:36px 0 96px;font-size:14px}foote
 <section class="dark" id="start"><div class="wrap split"><div>
 <h2 data-en="Try Mallie now. She calls you in 30 seconds." data-es="Prueba Mallie ahora. Te llama en 30 segundos.">Try Mallie now. She calls you in 30 seconds.</h2>
 <p class="sub" data-en="You play your mom or dad, then see the update when you hang up. That is the whole product, in one call." data-es="Tú haces el papel de tu mamá o tu papá, y al colgar ves el resumen. Ese es todo el producto, en una llamada.">You play your mom or dad, then see the update when you hang up. That is the whole product, in one call.</p>
-<div class="sample"><button class="play" id="playBtn" aria-label="Play sample call">▶</button><audio id="sampleAudio" src="sample-call.mp3" preload="none"></audio><div><b data-en="Hear a sample call with Carol, 78" data-es="Escucha una llamada de ejemplo con Carol, 78">Hear a sample call with Carol, 78</b><br><span data-en="And see what her daughter Sarah gets on her phone." data-es="Y mira lo que recibe su hija Sarah en su teléfono.">And see what her daughter Sarah gets on her phone.</span></div></div>
+<div class="sample"><button type="button" class="play" id="playBtn" aria-label="Play sample call">▶</button><audio id="sampleAudio" src="sample-call.mp3" preload="none"></audio><div><b data-en="Hear a sample call with Carol, 78" data-es="Escucha una llamada de ejemplo con Carol, 78">Hear a sample call with Carol, 78</b><br><span data-en="And see what her daughter Sarah gets on her phone." data-es="Y mira lo que recibe su hija Sarah en su teléfono.">And see what her daughter Sarah gets on her phone.</span></div></div>
 </div>
 <form class="demo" onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='es'?'Vista previa: la llamada real se conecta después':'Preview only: the real call connects later'">
 <label for="phone"><b data-en="Your phone number" data-es="Tu número de teléfono">Your phone number</b></label>
@@ -135,6 +140,9 @@ sl.addEventListener('scroll',()=>{ if(ticking)return; ticking=true; requestAnima
 restart(); }
 
 const pb=document.getElementById('playBtn'), au=document.getElementById('sampleAudio');
-if(pb&&au){ pb.onclick=()=>{ if(au.paused){ au.play(); pb.textContent='❚❚'; } else { au.pause(); pb.textContent='▶'; } };
+if(pb&&au){ pb.onclick=e=>{ e.preventDefault(); if(au.paused){ au.play(); pb.textContent='❚❚'; } else { au.pause(); pb.textContent='▶'; } };
 au.onended=()=>{ pb.textContent='▶'; }; au.onpause=()=>{ if(au.ended)return; pb.textContent='▶'; }; }
+
+const bar=document.querySelector('.sticky');
+if(bar&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ let bt=null; addEventListener('scroll',()=>{ bar.classList.add('moving'); clearTimeout(bt); bt=setTimeout(()=>bar.classList.remove('moving'),160); },{passive:true}); }
 </script></body></html>
