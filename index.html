@@ -34,16 +34,19 @@ section{padding:64px 0}.dark{background:var(--green);color:#f6efe3}.dark h2{colo
 .faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:12px}.faq summary{font-weight:800;cursor:pointer;color:var(--green)}.faq p{color:var(--soft);margin-top:10px}
 .final{text-align:center;background:radial-gradient(circle at 50% 0,rgba(201,164,92,.4),transparent 45%),var(--green);color:white}.final h2{color:white}
 footer{background:#0d2d20;color:#cfddd3;padding:36px 0 96px;font-size:14px}footer a{color:#fff}
-.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--green);border-radius:999px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:barIn .6s cubic-bezier(.2,.7,.2,1) both;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--green);border-radius:999px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.28);animation:barIn .6s cubic-bezier(.2,.7,.2,1) backwards,floatBar 4s ease-in-out .65s infinite;transition:box-shadow .3s}
 @keyframes barIn{from{transform:translateY(90px);opacity:0}to{transform:translateY(0);opacity:1}}
-.sticky.moving{transform:translateY(-4px) scale(1.015);box-shadow:0 24px 48px rgba(0,0,0,.34)}
+@keyframes floatBar{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sticky.moving{box-shadow:0 28px 54px rgba(0,0,0,.4)}
+.sticky a:last-child{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.sticky.moving a:last-child{transform:scale(1.06)}
 .sticky a:last-child{position:relative;overflow:hidden}
-.sticky a:last-child::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shine 3.2s ease-in-out infinite}
+.sticky a:last-child::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:shine 2.6s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-70%}85%,100%{left:130%}}
 .sticky a{flex:1;text-align:center;color:white;text-decoration:none;font-weight:900;padding:12px}.sticky a:last-child{background:var(--gold);color:#241a08;border-radius:999px}
 .slider{display:grid;gap:12px;margin-top:28px}.slider.on{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px}.slider.on::-webkit-scrollbar{display:none}.slider.on .card{flex:0 0 100%;scroll-snap-align:start}.slider-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}.slider-dots button{width:9px;height:9px;border-radius:99px;border:0;background:#cbbd9d;cursor:pointer;padding:0;transition:all .35s}.slider-dots button.act{width:26px;background:var(--gold)}
 .reveal{opacity:1}@media(min-width:860px){nav{display:flex}.hero{padding:84px 0}.hero-grid{grid-template-columns:1.08fr .92fr}.cards{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr 1fr}.price{grid-template-columns:1.05fr .95fr}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.sticky{display:none}footer{padding-bottom:36px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.sticky{animation:none!important}.sticky a:last-child::after{animation:none!important}}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </style></head><body>
 <div class="banner" data-en="Sample design by Seba Sites · Halfway preview for direction" data-es="Diseño de ejemplo por Seba Sites · Vista previa a mitad de camino">Sample design by Seba Sites · Halfway preview for direction</div>
