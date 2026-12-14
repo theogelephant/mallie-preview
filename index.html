@@ -61,7 +61,7 @@ footer{background:#0d2d20;color:#cfddd3;padding:36px 0 96px;font-size:14px}foote
 <section class="dark" id="start"><div class="wrap split"><div>
 <h2 data-en="Try Mallie now. She calls you in 30 seconds." data-es="Prueba Mallie ahora. Te llama en 30 segundos.">Try Mallie now. She calls you in 30 seconds.</h2>
 <p class="sub" data-en="You play your mom or dad, then see the update when you hang up. That is the whole product, in one call." data-es="Tú haces el papel de tu mamá o tu papá, y al colgar ves el resumen. Ese es todo el producto, en una llamada.">You play your mom or dad, then see the update when you hang up. That is the whole product, in one call.</p>
-<div class="sample"><div class="play">▶</div><div><b data-en="Hear a sample call with Carol, 78" data-es="Escucha una llamada de ejemplo con Carol, 78">Hear a sample call with Carol, 78</b><br><span data-en="And see what her daughter Sarah gets on her phone." data-es="Y mira lo que recibe su hija Sarah en su teléfono.">And see what her daughter Sarah gets on her phone.</span></div></div>
+<div class="sample"><button class="play" id="playBtn" aria-label="Play sample call">▶</button><audio id="sampleAudio" src="sample-call.mp3" preload="none"></audio><div><b data-en="Hear a sample call with Carol, 78" data-es="Escucha una llamada de ejemplo con Carol, 78">Hear a sample call with Carol, 78</b><br><span data-en="And see what her daughter Sarah gets on her phone." data-es="Y mira lo que recibe su hija Sarah en su teléfono.">And see what her daughter Sarah gets on her phone.</span></div></div>
 </div>
 <form class="demo" onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='es'?'Vista previa: la llamada real se conecta después':'Preview only: the real call connects later'">
 <label for="phone"><b data-en="Your phone number" data-es="Tu número de teléfono">Your phone number</b></label>
@@ -133,4 +133,8 @@ function restart(){ if(timer)clearInterval(timer); if(!matchMedia('(prefers-redu
 let ticking=false;
 sl.addEventListener('scroll',()=>{ if(ticking)return; ticking=true; requestAnimationFrame(()=>{ const i=Math.round(sl.scrollLeft/sl.clientWidth); if(i!==cur){cur=i; dots.forEach((d,j)=>d.classList.toggle('act',j===cur));} ticking=false; }); },{passive:true});
 restart(); }
+
+const pb=document.getElementById('playBtn'), au=document.getElementById('sampleAudio');
+if(pb&&au){ pb.onclick=()=>{ if(au.paused){ au.play(); pb.textContent='❚❚'; } else { au.pause(); pb.textContent='▶'; } };
+au.onended=()=>{ pb.textContent='▶'; }; au.onpause=()=>{ if(au.ended)return; pb.textContent='▶'; }; }
 </script></body></html>
